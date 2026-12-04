@@ -1,0 +1,58 @@
+MI RUTINA — app independiente (hábitos, tareas, rachas)
+
+ARCHIVOS (súbelos todos juntos, en la misma carpeta)
+  index.html, config.js, manifest.webmanifest, sw.js, icon-192.png, icon-512.png
+
+PASO 1 — PUBLICARLA GRATIS (elige una)
+  A) Netlify Drop (lo más fácil, desde una computadora)
+     1. Entra a app.netlify.com/drop e inicia sesión.
+     2. Arrastra la carpeta descomprimida. Te da una dirección https://...netlify.app
+  B) GitHub Pages
+     1. Crea un repositorio público nuevo y sube los 6 archivos.
+     2. Settings > Pages > Deploy from a branch > main > / (root) > Save.
+     3. Tu dirección será https://TU-USUARIO.github.io/NOMBRE-DEL-REPO/
+  Con solo este paso la app ya funciona y guarda los datos en cada dispositivo.
+
+PASO 2 — INSTALARLA EN CEL Y TABLET
+  iPhone/iPad: abre la dirección en Safari > Compartir > Añadir a pantalla de inicio.
+  Android: abre la dirección en Chrome > menú ⋮ > Instalar app.
+  Importante en iPhone/iPad: instálala primero y úsala desde el ícono; la app
+  instalada guarda sus datos aparte de Safari.
+
+PASO 3 — SINCRONIZAR CON TU GOOGLE DRIVE (una sola vez)
+  1. Entra a console.cloud.google.com con tu cuenta de Google y crea un proyecto
+     nuevo (por ejemplo "Mi rutina").
+  2. Menú > APIs y servicios > Biblioteca > busca "Google Drive API" > Habilitar.
+  3. Menú > APIs y servicios > Pantalla de consentimiento de OAuth (Google Auth
+     Platform):
+       - Nombre de la app: Mi rutina. Correo de asistencia: el tuyo.
+       - Público: Externo.
+       - Acceso a los datos > Agregar permisos: marca
+         .../auth/drive.appdata  ("Ver y administrar sus propios datos de
+         configuración en Google Drive").
+       - Público > "Publicar la aplicación" (pasar a producción). Este permiso
+         no es sensible, así que no pide verificación y evita que la conexión
+         caduque a los 7 días.
+  4. Clientes > Crear cliente > Aplicación web:
+       - Orígenes autorizados de JavaScript: la dirección de tu app, sin barra
+         final y sin la ruta (ej. https://miapp.netlify.app o
+         https://TU-USUARIO.github.io). Si usas más de una dirección, agrégalas.
+       - Copia el "ID de cliente" (termina en .apps.googleusercontent.com).
+  5. En la app: nube / Ajustes > Google Drive > pega el ID de cliente > Guardar >
+     Conectar con Google Drive > acepta el permiso.
+     Repite en cada dispositivo (pegar el ID y conectar). Los datos se unen solos.
+  Opcional: pega el ID en config.js antes de subir los archivos y no tendrás que
+  escribirlo en cada dispositivo.
+
+NOTAS
+  - Los datos viven en un archivo oculto de la app en tu Drive (solo esta app
+    lo ve). Si cambias en dos dispositivos a la vez, gana el cambio más reciente.
+  - Si la nube sale en rojo/rosa: tócala para volver a conectar.
+  - Ajustes > Copia de seguridad: copia o restaura todo tus datos como texto.
+  - Para actualizar la app, vuelve a subir index.html (y sw.js) a tu hosting.
+
+--- NOVEDADES ---
+* Viene precargada tu rutina completa: hábitos y tareas de la casa, Cuidados de Ivy, Finanzas, Tecnología, Autocuidado, Relaciones, guitarra y Sostenibilidad, cada una con su día y frecuencia.
+* Cada tarea muestra su frecuencia en la pestaña Tareas ("Cada semana · Lun", "Cada mes, día 15"...).
+* Los días de lavado aparece la nota "Revisa si falta detergente o suavizante" con el botón "Agregar a compras": crea la tarea para el próximo sábado.
+* Si ya instalaste la versión anterior, tus datos guardados se conservan y la precarga no se aplica; para verla desde cero, usa Ajustes para borrar los datos o abre la app en otro navegador.
